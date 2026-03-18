@@ -1,0 +1,12 @@
+torch
+opencv-python
+opencv-python-headless
+transformers
+fastapi
+uvicorn
+ollama
+python-dotenv
+requests
+numpy
+Pillow
+python-multipart
