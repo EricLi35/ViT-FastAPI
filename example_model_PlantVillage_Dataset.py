@@ -3,12 +3,11 @@ import torch
 import cv2
 from PIL import Image
 from transformers import ViTImageProcessor, ViTForImageClassification
-from PIL import ImageTk, Image
 from fastapi import FastAPI, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-import ollama
-import os
-from dotenv import load_dotenv
+# import ollama
+# import os
+# from dotenv import load_dotenv
 
 # -------------------------
 # Labels. Total of 14 unique crops: Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, Tomato
