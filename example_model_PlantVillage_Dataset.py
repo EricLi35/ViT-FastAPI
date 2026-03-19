@@ -73,9 +73,22 @@ def auto_crop_leaf(image_bytes):
 
 
 MODEL_ID = "ahmed792002/vit-plant-classification"
-processor = ViTImageProcessor.from_pretrained(MODEL_ID)
-model = ViTForImageClassification.from_pretrained(MODEL_ID)
-model.config.id2label = PLANT_VILLAGE_LABELS
+# processor = ViTImageProcessor.from_pretrained(MODEL_ID)
+# model = ViTForImageClassification.from_pretrained(MODEL_ID)
+# model.config.id2label = PLANT_VILLAGE_LABELS
+
+processor = None
+model = None
+
+def load_model():
+    global processor, model
+    if model is None:
+        processor = ViTImageProcessor.from_pretrained(MODEL_ID)
+        model = ViTForImageClassification.from_pretrained(MODEL_ID)
+        model.config.id2label = PLANT_VILLAGE_LABELS
+        model.eval()
+
+
 
 # -------------------------
 # Prediction
@@ -133,10 +146,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# uvicorn example_model_PlantVillage_Dataset:app --reload
+# Health check
+@app.get("/")
+def root():
+    return {"status": "ok"}
+
+
+# Localhost: uvicorn example_model_PlantVillage_Dataset:app --reload
+# Railway command: uvicorn example_model_PlantVillage_Dataset:app --host 0.0.0.0 --port $PORT
 @app.post("/predict")
 async def predict(file: UploadFile):
-
+    load_model()
     image_bytes = await file.read()
     pred_label, confidence = get_plant_prediction(image_bytes)
 

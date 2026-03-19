@@ -9,4 +9,5 @@ python-dotenv
 requests
 numpy
 Pillow
+pillow
 python-multipart
